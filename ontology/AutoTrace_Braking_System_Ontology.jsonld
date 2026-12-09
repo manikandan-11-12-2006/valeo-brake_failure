@@ -1,0 +1,1889 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#"
+  },
+  "@id": "https://valeo-ontology.netlify.app/ontology/braking-system",
+  "name": "Valeo Braking System Fault Diagnosis Ontology",
+  "@graph": [
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#ABS_ECU",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+      ],
+      "rdfs:label": "ABS_ECU",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "ABS_ECU"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#ABS_Hydraulic_Modulator",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "ABS_Hydraulic_Modulator",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "ABS_Hydraulic_Modulator"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#ABS_Modulator_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "ABS Modulator Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "ABS Modulator Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: ABS Modulator Failure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#ABS_Software",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Software_Module"
+      ],
+      "rdfs:label": "ABS Software",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "ABS Software"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "ABS anti-lock braking control software module"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Booster",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake_Booster",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Booster"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Booster_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Brake Booster Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Booster Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Brake Booster Failure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Caliper",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake_Caliper",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Caliper"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Caliper_Seizure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Brake Caliper Seizure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Caliper Seizure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Brake Caliper Seizure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component",
+      "@type": "owl:Class",
+      "rdfs:label": "Brake_Component",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Component"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Control_Software",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Software_Module"
+      ],
+      "rdfs:label": "Brake Control Software",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Control Software"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Electronic brake distribution and control software"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Disc",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake Disc",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Disc"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Brake rotor disc"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Fluid",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake_Fluid",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Fluid"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Fluid_Leakage",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Brake Fluid Leakage",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Fluid Leakage"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Brake Fluid Leakage"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Light_Switch",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Brake Light Switch",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Light Switch"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Brake pedal light switch sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Line",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake_Line",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Line"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Line_Blockage",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Brake Line Blockage",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Line Blockage"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Brake Line Blockage"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Pad",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake Pad",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Pad"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Friction brake pad assembly"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Pedal",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Brake_Pedal",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Pedal"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Pedal_Sensor",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Brake_Pedal_Sensor",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Pedal_Sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Pedal_Sensor_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Brake Pedal Sensor Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Pedal Sensor Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Brake Pedal Sensor Failure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Pressure_Loss",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Brake Pressure Loss",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Pressure Loss"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Brake Pressure Loss"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Pressure_Sensor",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Brake Pressure Sensor",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake Pressure Sensor"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Hydraulic brake line pressure sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor",
+      "@type": "owl:Class",
+      "rdfs:label": "Brake_Sensor",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Brake_Sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Braking_System",
+      "@type": "owl:Class",
+      "rdfs:label": "Braking_System",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle_System"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Braking_System"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Braking_System_001",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Braking_System"
+      ],
+      "rdfs:label": "Braking_System_001",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Braking_System_001"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code",
+      "@type": "owl:Class",
+      "rdfs:label": "Diagnostic_Code",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Diagnostic_Code"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#ECU_Communication_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "ECU Communication Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "ECU Communication Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: ECU Communication Failure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit",
+      "@type": "owl:Class",
+      "rdfs:label": "Electronic_Control_Unit",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Electronic_Control_Unit"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Event",
+      "@type": "owl:Class",
+      "rdfs:label": "Failure_Event",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Failure_Event"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode",
+      "@type": "owl:Class",
+      "rdfs:label": "Failure_Mode",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Failure_Mode"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis",
+      "@type": "owl:Class",
+      "rdfs:label": "Fault_Hypothesis",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Fault_Hypothesis"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Front_Left_Wheel_Speed_Sensor",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Front_Left_Wheel_Speed_Sensor",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Front_Left_Wheel_Speed_Sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Front_Right_Wheel_Speed_Sensor",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Front Right Wheel Speed Sensor",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Front Right Wheel Speed Sensor"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Front-right wheel speed sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_ABS_Modulator_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis ABS Modulator Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis ABS Modulator Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Stuck dump/isolation valve in ABS hydraulic modulator may vent pressure abnormally. Requires modulator valve actuation test."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_Brake_Caliper_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis Brake Caliper Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis Brake Caliper Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Mechanical caliper seizure or pad/disc wear may reduce braking torque even if partial pressure is present."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_Brake_Line_Leakage",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis Brake Line Leakage",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis Brake Line Leakage"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "External or internal brake line/fluid loss can prevent pressure build-up. Requires visual leak and reservoir inspection."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_ECU_Communication_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis ECU Communication Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis ECU Communication Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "CAN/ECU communication fault could prevent coordinated ABS/EBD intervention. Requires bus diagnostics."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_Hydraulic_Pressure_Loss",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis Hydraulic Pressure Loss",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis Hydraulic Pressure Loss"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Pedal pressed (80% illustrative) while hydraulic pressure remains low (5 bar illustrative). Inspect fluid level, master cylinder, and lines before confirming."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_Master_Cylinder_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis Master Cylinder Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis Master Cylinder Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Internal master cylinder seal bypass could explain low line pressure despite pedal travel. Requires hydraulic bench/pressure test."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_Pedal_Sensor_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis Pedal Sensor Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis Pedal Sensor Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Pedal position sensor plausibility mismatch cannot be ruled out without independent pedal travel and switch verification."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Hypothesis_Wheel_Speed_Sensor_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+      ],
+      "rdfs:label": "Hypothesis Wheel Speed Sensor Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Hypothesis Wheel Speed Sensor Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Wheel speed reading plausibility must be cross-checked across all four corners."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Low_Brake_Fluid",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Low Brake Fluid",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Low Brake Fluid"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Low Brake Fluid"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Master_Cylinder",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Master_Cylinder",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Master_Cylinder"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Master_Cylinder_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Master Cylinder Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Master Cylinder Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Master Cylinder Failure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Reading_Brake_Pedal_Position",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+      ],
+      "rdfs:label": "Reading Brake Pedal Position",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Reading Brake Pedal Position"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulation sensor reading for AutoTrace AI prototype scenario."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Reading_Brake_Pressure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+      ],
+      "rdfs:label": "Reading Brake Pressure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Reading Brake Pressure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulation sensor reading for AutoTrace AI prototype scenario."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Reading_Front_Left_Wheel_Speed",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+      ],
+      "rdfs:label": "Reading Front Left Wheel Speed",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Reading Front Left Wheel Speed"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulation sensor reading for AutoTrace AI prototype scenario."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Reading_Front_Right_Wheel_Speed",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+      ],
+      "rdfs:label": "Reading Front Right Wheel Speed",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Reading Front Right Wheel Speed"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulation sensor reading for AutoTrace AI prototype scenario."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Reading_Rear_Left_Wheel_Speed",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+      ],
+      "rdfs:label": "Reading Rear Left Wheel Speed",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Reading Rear Left Wheel Speed"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulation sensor reading for AutoTrace AI prototype scenario."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Reading_Rear_Right_Wheel_Speed",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+      ],
+      "rdfs:label": "Reading Rear Right Wheel Speed",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Reading Rear Right Wheel Speed"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulation sensor reading for AutoTrace AI prototype scenario."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Rear_Brake_Caliper",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+      ],
+      "rdfs:label": "Rear Brake Caliper",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Rear Brake Caliper"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Rear brake caliper assembly"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Rear_Left_Wheel_Speed_Sensor",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Rear Left Wheel Speed Sensor",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Rear Left Wheel Speed Sensor"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Rear-left wheel speed sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Rear_Right_Wheel_Speed_Sensor",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+      ],
+      "rdfs:label": "Rear Right Wheel Speed Sensor",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Rear Right Wheel Speed Sensor"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Rear-right wheel speed sensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#SIM_ABS_MODULATOR",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+      ],
+      "rdfs:label": "SIM_ABS_MODULATOR",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "SIM_ABS_MODULATOR"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Synthetic prototype diagnostic code (SIM_ABS_MODULATOR); not an official OEM or OBD-II code."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#SIM_BRAKE_FLUID_LOW",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+      ],
+      "rdfs:label": "SIM_BRAKE_FLUID_LOW",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "SIM_BRAKE_FLUID_LOW"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Synthetic prototype diagnostic code (SIM_BRAKE_FLUID_LOW); not an official OEM or OBD-II code."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#SIM_BRAKE_PEDAL_SENSOR",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+      ],
+      "rdfs:label": "SIM_BRAKE_PEDAL_SENSOR",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "SIM_BRAKE_PEDAL_SENSOR"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Synthetic prototype diagnostic code (SIM_BRAKE_PEDAL_SENSOR); not an official OEM or OBD-II code."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#SIM_ECU_COMMUNICATION",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+      ],
+      "rdfs:label": "SIM_ECU_COMMUNICATION",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "SIM_ECU_COMMUNICATION"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Synthetic prototype diagnostic code (SIM_ECU_COMMUNICATION); not an official OEM or OBD-II code."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#SIM_LOW_BRAKE_PRESSURE",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+      ],
+      "rdfs:label": "SIM_LOW_BRAKE_PRESSURE",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "SIM_LOW_BRAKE_PRESSURE"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Synthetic prototype diagnostic code (SIM_LOW_BRAKE_PRESSURE); not an official OEM or OBD-II code."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#SIM_WHEEL_SPEED_SENSOR",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+      ],
+      "rdfs:label": "SIM_WHEEL_SPEED_SENSOR",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "SIM_WHEEL_SPEED_SENSOR"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Synthetic prototype diagnostic code (SIM_WHEEL_SPEED_SENSOR); not an official OEM or OBD-II code."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Scenario_Brake_Response_Failure_001",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Event"
+      ],
+      "rdfs:label": "Scenario: Brake Response Failure 001",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Scenario: Brake Response Failure 001"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative synthetic scenario: vehicle moving at 40 km/h, pedal pressed to 80%, brake pressure only 5 bar, vehicle remains in motion. Missing evidence: physical fluid reservoir level, line leak check, master cylinder pressure test, ABS valve bench check. Multiple fault hypotheses remain open until inspected."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading",
+      "@type": "owl:Class",
+      "rdfs:label": "Sensor_Reading",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Sensor_Reading"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Software_Module",
+      "@type": "owl:Class",
+      "rdfs:label": "Software_Module",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Software_Module"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle",
+      "@type": "owl:Class",
+      "rdfs:label": "Vehicle",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Vehicle"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle_001",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle"
+      ],
+      "rdfs:label": "Vehicle_001",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Vehicle_001"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle_System",
+      "@type": "owl:Class",
+      "rdfs:label": "Vehicle_System",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Vehicle_System"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Wheel_Speed_Sensor_Failure",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Wheel Speed Sensor Failure",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Wheel Speed Sensor Failure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Wheel Speed Sensor Failure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Worn_Brake_Pads",
+      "@type": [
+        "owl:NamedIndividual",
+        "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+      ],
+      "rdfs:label": "Worn Brake Pads",
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "Worn Brake Pads"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Potential braking failure mode: Worn Brake Pads"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#actualBrakePressure",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "actualBrakePressure",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Event"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "actualBrakePressure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative observed hydraulic brake pressure in bar in simulation."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#brakePressure",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "brakePressure",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "brakePressure"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#communicatesWith",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "communicatesWith",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "communicatesWith"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#componentID",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "componentID",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "componentID"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#componentName",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "componentName",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "componentName"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#containsComponent",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "containsComponent",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Braking_System"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "containsComponent"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#controlledBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "controlledBy",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Braking_System"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "controlledBy"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#diagnosticCodeValue",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "diagnosticCodeValue",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "diagnosticCodeValue"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#diagnosticDescription",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "diagnosticDescription",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "diagnosticDescription"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Human-readable diagnostic rationale, missing evidence, and inspection guidance."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#expectedBrakePressure",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "expectedBrakePressure",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Event"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "expectedBrakePressure"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative expected hydraulic brake pressure in bar for simulation."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#faultSeverity",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "faultSeverity",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "faultSeverity"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Qualitative severity classification of a fault hypothesis (e.g., High, Medium, Low)."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#generatesReading",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "generatesReading",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "generatesReading"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#hasFailureMode",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "hasFailureMode",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Mode"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "hasFailureMode"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#hasSensor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "hasSensor",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "hasSensor"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#hasSystem",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "hasSystem",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Vehicle_System"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "hasSystem"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Associates a vehicle with one of its major vehicle systems."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#hypothesisConfidence",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "hypothesisConfidence",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "hypothesisConfidence"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative diagnostic confidence score (0.0 to 1.0) for ranking hypotheses."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#indicatesFault",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "indicatesFault",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "indicatesFault"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#inspectionStatus",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "inspectionStatus",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "inspectionStatus"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Current physical inspection state (e.g., Inspection_Required, Pending_Validation)."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#monitors",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "monitors",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "monitors"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#pedalPosition",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "pedalPosition",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "pedalPosition"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#producesCode",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "producesCode",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Diagnostic_Code"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "producesCode"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#readingTimestamp",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "readingTimestamp",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Sensor_Reading"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "readingTimestamp"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#requiresInspection",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "requiresInspection",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "requiresInspection"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#sendsDataTo",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "sendsDataTo",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "sendsDataTo"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#sensorStatus",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "sensorStatus",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "sensorStatus"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#supportedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "supportedBy",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Fault_Hypothesis"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Component"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "supportedBy"
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#usesSoftware",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "usesSoftware",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Electronic_Control_Unit"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Software_Module"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "usesSoftware"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Associates an ECU with an embedded software module."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#vehicleSpeed",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "vehicleSpeed",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Failure_Event"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "vehicleSpeed"
+        },
+        {
+          "lang": "en",
+          "property": "rdfs:comment",
+          "value": "Illustrative simulated vehicle speed in km/h."
+        }
+      ]
+    },
+    {
+      "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#wheelSpeed",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "wheelSpeed",
+      "rdfs:domain": [
+        {
+          "@id": "https://valeo-ontology.netlify.app/ontology/braking-system#Brake_Sensor"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      ],
+      "annotations": [
+        {
+          "lang": "en",
+          "property": "rdfs:label",
+          "value": "wheelSpeed"
+        }
+      ]
+    }
+  ]
+}

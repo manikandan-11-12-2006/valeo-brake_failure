@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTrace AI — Valeo Braking Fault Diagnosis</title>
+  <style>
+    :root { --valeo-green: #82bc00; --navy: #0f1e2e; --bg: #f4f6f9; --card: #ffffff; --border: #dce3ec; --text: #172330; --muted: #546476; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--navy); color: #fff; padding: 14px 24px; border-bottom: 3px solid var(--valeo-green); display: flex; justify-content: space-between; align-items: center; }
+    .badge { background: var(--valeo-green); color: var(--navy); font-weight: 800; padding: 4px 10px; border-radius: 4px; font-size: 12px; letter-spacing: 0.06em; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 24px; }
+    .notice { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .metric { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .metric-lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .metric-val { font-size: 20px; font-weight: 700; color: var(--navy); margin-top: 4px; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; min-width: 320px; }
+    button.primary { background: var(--valeo-green); color: var(--navy); border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    button.primary:hover { background: #6ea000; color: #fff; }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; color: var(--navy); font-weight: 700; }
+    .pill { display: inline-block; background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .score { font-weight: 700; color: #1d4ed8; }
+    .ai-box { line-height: 1.6; font-size: 14px; background: #f8fafc; padding: 16px 18px; border-radius: 8px; border: 1px solid var(--border); }
+    .ai-box h3, .ai-box h4 { margin: 12px 0 6px; color: var(--navy); }
+    .ai-box h3:first-child { margin-top: 0; }
+    .ai-box ul { margin: 6px 0 10px; padding-left: 20px; }
+    .ai-box li { margin-bottom: 4px; }
+    .ai-box blockquote { margin: 10px 0 0; padding: 8px 12px; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 4px; color: #92400e; }
+    h2 { margin: 0 0 12px; font-size: 16px; color: var(--navy); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="badge">VALEO · AUTOTRACE AI</span>
+      <strong style="font-size:16px;">Braking System Fault Diagnosis</strong>
+    </div>
+    <span style="font-size:12px;color:#94a3b8;" id="ont-stats">Loading ontology...</span>
+  </header>
+
+  <div class="container">
+    <div class="notice">
+      <strong>SYNTHETIC PROTOTYPE NOTICE:</strong> All sensor readings and <code>SIM_*</code> diagnostic codes are illustrative simulation data — NOT live vehicle telemetry or OEM safety thresholds. Read-only decision support only.
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('diag', this)">Braking System Diagnosis</button>
+      <button class="tab" onclick="showTab('kg', this)">Knowledge Graph</button>
+      <button class="tab" onclick="showTab('ont', this)">Ontology Explorer</button>
+    </div>
+
+    <div id="tab-diag">
+      <div class="card">
+        <h2>Select Synthetic Diagnostic Scenario</h2>
+        <div class="controls">
+          <select id="scenario-select" onchange="renderScenarioStatus()"></select>
+          <button id="run-btn" class="primary" onclick="runDiagnostic()">RUN BRAKING DIAGNOSTIC</button>
+        </div>
+        <p id="scenario-desc" style="font-size:13px;color:var(--muted);margin:10px 0 0;"></p>
+      </div>
+
+      <div class="card">
+        <h2>A. Vehicle Status (Synthetic Demonstration Data)</h2>
+        <div class="grid-4" id="vehicle-metrics"></div>
+        <div id="wheel-info" style="font-size:13px;color:var(--muted);"></div>
+      </div>
+
+      <div id="results-area" style="display:none;">
+        <div class="card">
+          <h2>B. Diagnostic Investigation & Ranked Fault Hypotheses</h2>
+          <p id="detected-event" style="font-weight:700;margin:0 0 6px;"></p>
+          <p id="scoring-note" style="font-size:12px;color:var(--muted);margin:0 0 12px;"></p>
+          <div id="hypotheses-container"></div>
+          <h3 style="font-size:14px;margin:16px 0 8px;">Missing Diagnostic Evidence</h3>
+          <ul id="missing-list" style="margin:0;padding-left:20px;font-size:13px;color:#b45309;"></ul>
+        </div>
+
+        <div class="card">
+          <h2>C. Inspection Recommendations</h2>
+          <div id="inspections-container"></div>
+        </div>
+
+        <div class="card">
+          <h2>D. AI Engineering Explanation</h2>
+          <div id="ai-meta" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+          <div id="ai-text" class="ai-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-kg" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;">Braking System Knowledge Graph (Actual OWL Relationships)</h2>
+            <p id="kg-meta" style="font-size:13px;color:var(--muted);margin:4px 0 0;"></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label style="font-size:12px;font-weight:600;color:var(--muted);">View:</label>
+            <select id="kg-filter" onchange="renderKnowledgeGraph()" style="min-width:210px;padding:6px 10px;font-size:13px;">
+              <option value="all">Full Graph (All 55 Nodes)</option>
+              <option value="fault">Fault & Diagnostic Flow</option>
+              <option value="physical">Vehicle, Components & Sensors</option>
+            </select>
+          </div>
+        </div>
+        <div id="kg-legend" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:11px;"></div>
+        <div style="border:1px solid var(--border);border-radius:8px;background:#fcfdff;overflow:auto;margin-bottom:14px;">
+          <svg id="kg-svg" width="1160" height="620" style="display:block;"></svg>
+        </div>
+        <div id="kg-node-info" style="font-size:12px;color:var(--muted);margin-bottom:12px;min-height:18px;">
+          Hover or click any node to inspect its class, connections, and data properties.
+        </div>
+        <div style="max-height:360px;overflow:auto;">
+          <table>
+            <thead><tr><th>Source</th><th>Relationship</th><th>Target</th></tr></thead>
+            <tbody id="kg-edges"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-ont" style="display:none;">
+      <div class="card">
+        <h2>Ontology Summary & Components</h2>
+        <div id="ont-details" style="font-size:13px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderMarkdown(md) {
+      const lines = escapeHtml(md || '').split('\n');
+      let html = '';
+      let inList = false;
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          if (inList) { html += '</ul>'; inList = false; }
+          continue;
+        }
+        const formatted = line
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+        if (formatted.startsWith('### ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h3>${formatted.slice(4)}</h3>`;
+        } else if (formatted.startsWith('## ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h3>${formatted.slice(3)}</h3>`;
+        } else if (formatted.startsWith('- ') || formatted.startsWith('* ')) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${formatted.slice(2)}</li>`;
+        } else if (formatted.startsWith('&gt; ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<blockquote>${formatted.slice(5)}</blockquote>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p style="margin:6px 0;">${formatted}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    let scenarios = [];
+    let kgData = { nodes: [], edges: [], node_count: 0, edge_count: 0 };
+
+    const KG_COLUMNS = [
+      { key: 'Vehicle', label: 'Vehicle', color: '#0f172a' },
+      { key: 'System', label: 'System', color: '#0284c7' },
+      { key: 'Component', label: 'Components', color: '#d97706' },
+      { key: 'Sensor', label: 'Sensors', color: '#16a34a' },
+      { key: 'ECU', label: 'ECU & SW', color: '#2563eb' },
+      { key: 'Diagnostic Code', label: 'Diag Codes', color: '#ea580c' },
+      { key: 'Sensor Reading', label: 'Readings', color: '#65a30d' },
+      { key: 'Failure Mode', label: 'Failure Modes', color: '#dc2626' },
+      { key: 'Fault Hypothesis', label: 'Hypotheses', color: '#7c3aed' },
+    ];
+
+    function mapColumn(cat) {
+      if (cat === 'Software') return 'ECU';
+      if (cat === 'Diagnostic Scenario') return 'Fault Hypothesis';
+      return KG_COLUMNS.some(c => c.key === cat) ? cat : 'Component';
+    }
+
+    function renderKnowledgeGraph() {
+      const mode = document.getElementById('kg-filter').value;
+      const faultRels = new Set(['hasFailureMode', 'producesCode', 'indicatesFault', 'supportedBy', 'requiresInspection']);
+      const physRels = new Set(['hasSystem', 'containsComponent', 'hasSensor', 'monitors', 'sendsDataTo', 'controlledBy', 'usesSoftware']);
+
+      const edges = kgData.edges.filter(e => {
+        if (mode === 'fault') return faultRels.has(e.relationship);
+        if (mode === 'physical') return physRels.has(e.relationship);
+        return true;
+      });
+      const activeNames = new Set();
+      edges.forEach(e => { activeNames.add(e.source); activeNames.add(e.target); });
+      const nodes = mode === 'all' ? kgData.nodes : kgData.nodes.filter(n => activeNames.has(n.name));
+
+      document.getElementById('kg-meta').textContent = `Showing ${nodes.length} Nodes | ${edges.length} Directed Edges (Total in OWL: ${kgData.node_count} nodes, ${kgData.edge_count} edges)`;
+      document.getElementById('kg-legend').innerHTML = KG_COLUMNS.map(c =>
+        `<span style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;padding:2px 8px;border-radius:999px;"><span style="width:9px;height:9px;border-radius:50%;background:${c.color};display:inline-block;"></span>${c.label}</span>`
+      ).join('');
+
+      const colGroups = {};
+      KG_COLUMNS.forEach(c => { colGroups[c.key] = []; });
+      nodes.forEach(n => { colGroups[mapColumn(n.category)].push(n); });
+
+      const svgW = 1160;
+      const maxRows = Math.max(1, ...Object.values(colGroups).map(a => a.length));
+      const svgH = Math.max(580, maxRows * 46 + 70);
+      const svg = document.getElementById('kg-svg');
+      svg.setAttribute('width', svgW);
+      svg.setAttribute('height', svgH);
+
+      const pos = {};
+      const colW = (svgW - 80) / KG_COLUMNS.length;
+      KG_COLUMNS.forEach((col, ci) => {
+        const list = colGroups[col.key];
+        const x = 55 + ci * colW;
+        const step = (svgH - 60) / Math.max(1, list.length);
+        list.forEach((n, ri) => {
+          pos[n.name] = { x, y: 45 + step * (ri + 0.5), color: col.color, node: n };
+        });
+      });
+
+      let html = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker></defs>`;
+
+      KG_COLUMNS.forEach((col, ci) => {
+        const x = 55 + ci * colW;
+        html += `<text x="${x}" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${col.label}</text>`;
+      });
+
+      edges.forEach((e, idx) => {
+        const p1 = pos[e.source];
+        const p2 = pos[e.target];
+        if (!p1 || !p2) return;
+        const mx = (p1.x + p2.x) / 2;
+        const dy = (p2.y - p1.y) * 0.12;
+        html += `<path class="kg-edge" data-src="${e.source}" data-tgt="${e.target}" d="M ${p1.x} ${p1.y} Q ${mx} ${(p1.y + p2.y) / 2 - dy} ${p2.x} ${p2.y}" fill="none" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arrow)"/>`;
+      });
+
+      nodes.forEach(n => {
+        const p = pos[n.name];
+        if (!p) return;
+        const shortName = n.name.length > 20 ? n.name.slice(0, 18) + '…' : n.name;
+        html += `<g class="kg-node" data-name="${n.name}" style="cursor:pointer;" onmouseenter="highlightNode('${n.name}')" onclick="highlightNode('${n.name}')">
+          <circle cx="${p.x}" cy="${p.y}" r="8" fill="${p.color}" stroke="#fff" stroke-width="2"/>
+          <text x="${p.x}" y="${p.y + 18}" text-anchor="middle" font-size="9" font-weight="600" fill="#1e293b">${escapeHtml(shortName)}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function highlightNode(name) {
+      const n = kgData.nodes.find(x => x.name === name);
+      if (!n) return;
+      document.querySelectorAll('.kg-edge').forEach(el => {
+        const match = el.dataset.src === name || el.dataset.tgt === name;
+        el.setAttribute('stroke', match ? '#2563eb' : '#e2e8f0');
+        el.setAttribute('stroke-width', match ? '2.2' : '1');
+      });
+      const dp = n.data_properties && Object.keys(n.data_properties).length
+        ? ' | Data: ' + Object.entries(n.data_properties).map(([k, v]) => `${k}=${v}`).join(', ')
+        : '';
+      document.getElementById('kg-node-info').innerHTML =
+        `<strong>${escapeHtml(n.name)}</strong> <span class="pill">${escapeHtml(n.ontology_class)}</span>${escapeHtml(dp)}`;
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      ['diag', 'kg', 'ont'].forEach(k => {
+        document.getElementById('tab-' + k).style.display = k === id ? 'block' : 'none';
+      });
+    }
+
+    async function init() {
+      const [sumRes, scenRes, kgRes, compRes] = await Promise.all([
+        fetch('/api/braking/ontology-summary').then(r => r.json()),
+        fetch('/api/braking/scenarios').then(r => r.json()),
+        fetch('/api/braking/knowledge-graph').then(r => r.json()),
+        fetch('/api/braking/components').then(r => r.json()),
+      ]);
+      const c = sumRes.counts;
+      document.getElementById('ont-stats').textContent =
+        `OWL Loaded: ${c.classes} Classes · ${c.object_properties} Obj Props · ${c.data_properties} Data Props · ${c.individuals} Individuals`;
+
+      scenarios = scenRes.scenarios;
+      const sel = document.getElementById('scenario-select');
+      scenarios.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = s.title;
+        sel.appendChild(opt);
+      });
+      renderScenarioStatus();
+
+      kgData = kgRes;
+      renderKnowledgeGraph();
+      document.getElementById('kg-edges').innerHTML = kgRes.edges
+        .map(e => `<tr><td>${e.source}</td><td><span class="pill">${e.relationship}</span></td><td>${e.target}</td></tr>`)
+        .join('');
+
+      document.getElementById('ont-details').innerHTML =
+        `<p><strong>Namespace:</strong> <code>${sumRes.namespace}</code></p>
+         <p><strong>Braking Components (${compRes.count}):</strong> ${compRes.components.map(x => x.name).join(', ')}</p>`;
+    }
+
+    function renderScenarioStatus() {
+      const s = scenarios[document.getElementById('scenario-select').value];
+      if (!s) return;
+      document.getElementById('scenario-desc').textContent = s.description;
+      document.getElementById('vehicle-metrics').innerHTML = `
+        <div class="metric"><div class="metric-lbl">Vehicle Speed</div><div class="metric-val">${s.vehicle_speed ?? 'MISSING'} km/h</div></div>
+        <div class="metric"><div class="metric-lbl">Brake Pedal</div><div class="metric-val">${s.pedal_position ?? 'MISSING'} %</div></div>
+        <div class="metric"><div class="metric-lbl">Brake Pressure</div><div class="metric-val">${s.brake_pressure ?? 'MISSING'} / ${s.expected_brake_pressure} bar</div></div>
+        <div class="metric"><div class="metric-lbl">Sensor Status</div><div class="metric-val">${s.sensor_status}</div></div>
+      `;
+      const ws = s.wheel_speeds;
+      document.getElementById('wheel-info').innerHTML =
+        `<strong>Wheel Speeds (km/h):</strong> FL=${ws.front_left ?? 'MISSING'}, FR=${ws.front_right ?? 'MISSING'}, RL=${ws.rear_left ?? 'MISSING'}, RR=${ws.rear_right ?? 'MISSING'} | <strong>Codes:</strong> <code>${JSON.stringify(s.diagnostic_codes)}</code>`;
+    }
+
+    async function runDiagnostic() {
+      const btn = document.getElementById('run-btn');
+      const s = scenarios[document.getElementById('scenario-select').value];
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+      try {
+        const inv = await fetch('/api/braking/investigate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(s),
+        }).then(r => r.json());
+
+        const ai = await fetch('/api/braking/ai-explanation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ investigation: inv }),
+        }).then(r => r.json());
+
+        document.getElementById('results-area').style.display = 'block';
+        document.getElementById('detected-event').textContent = `Detected Event: ${inv.detected_event}`;
+        document.getElementById('scoring-note').textContent = inv.scoring_methodology;
+
+        if (!inv.ranked_fault_hypotheses.length) {
+          document.getElementById('hypotheses-container').innerHTML =
+            '<p style="color:#b91c1c;font-weight:600;">Insufficient diagnostic evidence to isolate a candidate component fault.</p>';
+        } else {
+          document.getElementById('hypotheses-container').innerHTML = `
+            <table>
+              <thead><tr><th>Hypothesis</th><th>Score</th><th>Candidate Components</th><th>Failure Modes</th><th>Reason</th></tr></thead>
+              <tbody>
+                ${inv.ranked_fault_hypotheses.map(h => `
+                  <tr>
+                    <td><strong>${h.hypothesis_id}</strong><br><span class="pill">${h.uncertainty_level}</span></td>
+                    <td class="score">${h.evidence_score}/100</td>
+                    <td>${h.candidate_components.join(', ')}</td>
+                    <td>${h.associated_failure_modes.join(', ')}</td>
+                    <td>${h.reason}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>`;
+        }
+
+        document.getElementById('missing-list').innerHTML = inv.missing_evidence.map(m => `<li>${m}</li>`).join('');
+        document.getElementById('inspections-container').innerHTML = inv.recommended_inspections.length
+          ? `<table><thead><tr><th>Component</th><th>Suspected By</th><th>Recommended Inspection</th><th>Status</th></tr></thead><tbody>
+              ${inv.recommended_inspections.map(i => `<tr><td><strong>${i.component}</strong></td><td>${i.suspected_by_hypothesis}</td><td>${i.recommended_inspection}</td><td><span class="pill">${i.investigation_status}</span></td></tr>`).join('')}
+             </tbody></table>`
+          : '<p style="font-size:13px;color:var(--muted);">No component inspections generated; collect missing sensor telemetry first.</p>';
+
+        document.getElementById('ai-meta').textContent = `Provider: ${ai.provider} | Model: ${ai.model}`;
+        document.getElementById('ai-text').innerHTML = renderMarkdown(ai.explanation);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'RUN BRAKING DIAGNOSTIC';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

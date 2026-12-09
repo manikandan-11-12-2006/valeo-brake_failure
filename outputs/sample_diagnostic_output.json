@@ -1,0 +1,438 @@
+{
+  "detected_event": "Braking Response Anomaly \u2014 Multiple Candidate Hypotheses",
+  "insufficient_evidence": false,
+  "vehicle_condition": {
+    "vehicle_id": "Vehicle_001",
+    "scenario_id": "BRAKE_FAILURE_001",
+    "timestamp": "2026-12-09T10:00:00",
+    "vehicle_speed_kmh": 40.0,
+    "pedal_position_pct": 80.0,
+    "brake_pressure_bar": 5.0,
+    "expected_brake_pressure_bar": 30.0,
+    "is_synthetic": true
+  },
+  "available_sensor_evidence": {
+    "vehicle_speed_kmh": 40.0,
+    "pedal_position_pct": 80.0,
+    "actual_brake_pressure_bar": 5.0,
+    "expected_brake_pressure_bar": 30.0,
+    "wheel_speeds_kmh": {
+      "front_left": 40.0,
+      "front_right": 40.0,
+      "rear_left": 40.0,
+      "rear_right": 40.0
+    },
+    "sensor_status": "NORMAL",
+    "diagnostic_codes": [
+      "SIM_LOW_BRAKE_PRESSURE"
+    ],
+    "is_synthetic": true
+  },
+  "relevant_braking_components": [
+    "ABS_Hydraulic_Modulator",
+    "Brake_Booster",
+    "Brake_Caliper",
+    "Brake_Disc",
+    "Brake_Fluid",
+    "Brake_Light_Switch",
+    "Brake_Line",
+    "Brake_Pad",
+    "Brake_Pedal",
+    "Brake_Pedal_Sensor",
+    "Brake_Pressure_Sensor",
+    "Front_Left_Wheel_Speed_Sensor",
+    "Front_Right_Wheel_Speed_Sensor",
+    "Master_Cylinder",
+    "Rear_Brake_Caliper",
+    "Rear_Left_Wheel_Speed_Sensor",
+    "Rear_Right_Wheel_Speed_Sensor"
+  ],
+  "candidate_failure_modes": [
+    "ABS_Modulator_Failure",
+    "Brake_Line_Blockage",
+    "Brake_Fluid_Leakage",
+    "Low_Brake_Fluid",
+    "Brake_Caliper_Seizure",
+    "Master_Cylinder_Failure",
+    "Brake_Pressure_Loss",
+    "Brake_Booster_Failure",
+    "Worn_Brake_Pads"
+  ],
+  "ranked_fault_hypotheses": [
+    {
+      "hypothesis_id": "Hypothesis_ABS_Modulator_Failure",
+      "candidate_components": [
+        "ABS_Hydraulic_Modulator",
+        "Brake_Line"
+      ],
+      "associated_failure_modes": [
+        "ABS_Modulator_Failure",
+        "Brake_Line_Blockage",
+        "Brake_Fluid_Leakage"
+      ],
+      "supporting_sensor_readings": [
+        "Reading_Brake_Pressure",
+        "Reading_Front_Left_Wheel_Speed"
+      ],
+      "supporting_diagnostic_codes": [
+        "SIM_LOW_BRAKE_PRESSURE"
+      ],
+      "ontology_relationships": [
+        "ABS_Hydraulic_Modulator --hasFailureMode--> ABS_Modulator_Failure",
+        "Hypothesis_ABS_Modulator_Failure --requiresInspection--> ABS_Hydraulic_Modulator",
+        "Brake_Line --hasFailureMode--> Brake_Line_Blockage",
+        "Brake_Line --hasFailureMode--> Brake_Fluid_Leakage",
+        "Hypothesis_ABS_Modulator_Failure --requiresInspection--> Brake_Line",
+        "SIM_LOW_BRAKE_PRESSURE --indicatesFault--> Hypothesis_ABS_Modulator_Failure",
+        "Hypothesis_ABS_Modulator_Failure --supportedBy--> Reading_Brake_Pressure",
+        "Hypothesis_ABS_Modulator_Failure --supportedBy--> Reading_Front_Left_Wheel_Speed"
+      ],
+      "evidence_score": 85,
+      "uncertainty_level": "Medium-High Evidence",
+      "reason": "ABS hydraulic modulator valve bypass/restriction can prevent line pressure build-up. Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "missing_evidence": [
+        "Physical brake fluid reservoir level & visual line-leak inspection not yet performed.",
+        "Mechanical caliper, pad thickness, and master cylinder seal bench test not yet performed."
+      ],
+      "recommended_inspections": [
+        {
+          "component": "ABS_Hydraulic_Modulator",
+          "recommended_inspection": "Run static ABS modulator valve actuation & isolation check using approved bench/scan tools."
+        },
+        {
+          "component": "Brake_Line",
+          "recommended_inspection": "Inspect brake lines, hoses, and fittings for leaks, corrosion, or blockages."
+        }
+      ],
+      "confirmed_fault": false
+    },
+    {
+      "hypothesis_id": "Hypothesis_Brake_Line_Leakage",
+      "candidate_components": [
+        "Brake_Line",
+        "Brake_Fluid",
+        "Rear_Brake_Caliper",
+        "Brake_Caliper"
+      ],
+      "associated_failure_modes": [
+        "Brake_Line_Blockage",
+        "Brake_Fluid_Leakage",
+        "Low_Brake_Fluid",
+        "Brake_Caliper_Seizure"
+      ],
+      "supporting_sensor_readings": [
+        "Reading_Brake_Pressure"
+      ],
+      "supporting_diagnostic_codes": [
+        "SIM_LOW_BRAKE_PRESSURE"
+      ],
+      "ontology_relationships": [
+        "Brake_Line --hasFailureMode--> Brake_Line_Blockage",
+        "Brake_Line --hasFailureMode--> Brake_Fluid_Leakage",
+        "Hypothesis_Brake_Line_Leakage --requiresInspection--> Brake_Line",
+        "Brake_Fluid --hasFailureMode--> Low_Brake_Fluid",
+        "Hypothesis_Brake_Line_Leakage --requiresInspection--> Brake_Fluid",
+        "Rear_Brake_Caliper --hasFailureMode--> Brake_Caliper_Seizure",
+        "Hypothesis_Brake_Line_Leakage --requiresInspection--> Rear_Brake_Caliper",
+        "Brake_Caliper --hasFailureMode--> Brake_Caliper_Seizure",
+        "Hypothesis_Brake_Line_Leakage --requiresInspection--> Brake_Caliper",
+        "SIM_LOW_BRAKE_PRESSURE --indicatesFault--> Hypothesis_Brake_Line_Leakage",
+        "Hypothesis_Brake_Line_Leakage --supportedBy--> Reading_Brake_Pressure"
+      ],
+      "evidence_score": 85,
+      "uncertainty_level": "Medium-High Evidence",
+      "reason": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "missing_evidence": [
+        "Physical brake fluid reservoir level & visual line-leak inspection not yet performed.",
+        "Mechanical caliper, pad thickness, and master cylinder seal bench test not yet performed."
+      ],
+      "recommended_inspections": [
+        {
+          "component": "Brake_Line",
+          "recommended_inspection": "Inspect brake lines, hoses, and fittings for leaks, corrosion, or blockages."
+        },
+        {
+          "component": "Brake_Fluid",
+          "recommended_inspection": "Check brake fluid reservoir level, moisture content, and signs of contamination."
+        },
+        {
+          "component": "Rear_Brake_Caliper",
+          "recommended_inspection": "Inspect rear brake caliper piston movement and parking brake mechanism."
+        },
+        {
+          "component": "Brake_Caliper",
+          "recommended_inspection": "Inspect front brake caliper piston movement, slide pins, and fluid seal."
+        }
+      ],
+      "confirmed_fault": false
+    },
+    {
+      "hypothesis_id": "Hypothesis_Hydraulic_Pressure_Loss",
+      "candidate_components": [
+        "Master_Cylinder",
+        "Brake_Line",
+        "Brake_Fluid",
+        "Brake_Pressure_Sensor"
+      ],
+      "associated_failure_modes": [
+        "Master_Cylinder_Failure",
+        "Brake_Line_Blockage",
+        "Brake_Fluid_Leakage",
+        "Low_Brake_Fluid",
+        "Brake_Pressure_Loss"
+      ],
+      "supporting_sensor_readings": [
+        "Reading_Brake_Pressure",
+        "Reading_Brake_Pedal_Position"
+      ],
+      "supporting_diagnostic_codes": [
+        "SIM_LOW_BRAKE_PRESSURE"
+      ],
+      "ontology_relationships": [
+        "Master_Cylinder --hasFailureMode--> Master_Cylinder_Failure",
+        "Hypothesis_Hydraulic_Pressure_Loss --requiresInspection--> Master_Cylinder",
+        "Brake_Line --hasFailureMode--> Brake_Line_Blockage",
+        "Brake_Line --hasFailureMode--> Brake_Fluid_Leakage",
+        "Hypothesis_Hydraulic_Pressure_Loss --requiresInspection--> Brake_Line",
+        "Brake_Fluid --hasFailureMode--> Low_Brake_Fluid",
+        "Hypothesis_Hydraulic_Pressure_Loss --requiresInspection--> Brake_Fluid",
+        "Brake_Pressure_Sensor --hasFailureMode--> Brake_Pressure_Loss",
+        "Hypothesis_Hydraulic_Pressure_Loss --requiresInspection--> Brake_Pressure_Sensor",
+        "SIM_LOW_BRAKE_PRESSURE --indicatesFault--> Hypothesis_Hydraulic_Pressure_Loss",
+        "Hypothesis_Hydraulic_Pressure_Loss --supportedBy--> Reading_Brake_Pressure",
+        "Hypothesis_Hydraulic_Pressure_Loss --supportedBy--> Reading_Brake_Pedal_Position"
+      ],
+      "evidence_score": 85,
+      "uncertainty_level": "Medium-High Evidence",
+      "reason": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "missing_evidence": [
+        "Physical brake fluid reservoir level & visual line-leak inspection not yet performed.",
+        "Mechanical caliper, pad thickness, and master cylinder seal bench test not yet performed."
+      ],
+      "recommended_inspections": [
+        {
+          "component": "Master_Cylinder",
+          "recommended_inspection": "Perform hydraulic pressure hold test and inspect master cylinder internal seals."
+        },
+        {
+          "component": "Brake_Line",
+          "recommended_inspection": "Inspect brake lines, hoses, and fittings for leaks, corrosion, or blockages."
+        },
+        {
+          "component": "Brake_Fluid",
+          "recommended_inspection": "Check brake fluid reservoir level, moisture content, and signs of contamination."
+        },
+        {
+          "component": "Brake_Pressure_Sensor",
+          "recommended_inspection": "Verify brake pressure sensor electrical connector, supply voltage, and zero-offset."
+        }
+      ],
+      "confirmed_fault": false
+    },
+    {
+      "hypothesis_id": "Hypothesis_Master_Cylinder_Failure",
+      "candidate_components": [
+        "Brake_Booster",
+        "Master_Cylinder"
+      ],
+      "associated_failure_modes": [
+        "Brake_Booster_Failure",
+        "Master_Cylinder_Failure"
+      ],
+      "supporting_sensor_readings": [
+        "Reading_Brake_Pedal_Position",
+        "Reading_Brake_Pressure"
+      ],
+      "supporting_diagnostic_codes": [
+        "SIM_LOW_BRAKE_PRESSURE"
+      ],
+      "ontology_relationships": [
+        "Brake_Booster --hasFailureMode--> Brake_Booster_Failure",
+        "Hypothesis_Master_Cylinder_Failure --requiresInspection--> Brake_Booster",
+        "Master_Cylinder --hasFailureMode--> Master_Cylinder_Failure",
+        "Hypothesis_Master_Cylinder_Failure --requiresInspection--> Master_Cylinder",
+        "SIM_LOW_BRAKE_PRESSURE --indicatesFault--> Hypothesis_Master_Cylinder_Failure",
+        "Hypothesis_Master_Cylinder_Failure --supportedBy--> Reading_Brake_Pedal_Position",
+        "Hypothesis_Master_Cylinder_Failure --supportedBy--> Reading_Brake_Pressure"
+      ],
+      "evidence_score": 85,
+      "uncertainty_level": "Medium-High Evidence",
+      "reason": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "missing_evidence": [
+        "Physical brake fluid reservoir level & visual line-leak inspection not yet performed.",
+        "Mechanical caliper, pad thickness, and master cylinder seal bench test not yet performed."
+      ],
+      "recommended_inspections": [
+        {
+          "component": "Brake_Booster",
+          "recommended_inspection": "Check vacuum/booster assist operation and check-valve integrity."
+        },
+        {
+          "component": "Master_Cylinder",
+          "recommended_inspection": "Perform hydraulic pressure hold test and inspect master cylinder internal seals."
+        }
+      ],
+      "confirmed_fault": false
+    },
+    {
+      "hypothesis_id": "Hypothesis_Brake_Caliper_Failure",
+      "candidate_components": [
+        "Brake_Disc",
+        "Brake_Pad",
+        "Brake_Caliper",
+        "Rear_Brake_Caliper"
+      ],
+      "associated_failure_modes": [
+        "Worn_Brake_Pads",
+        "Brake_Caliper_Seizure"
+      ],
+      "supporting_sensor_readings": [
+        "Reading_Front_Left_Wheel_Speed",
+        "Reading_Brake_Pressure"
+      ],
+      "supporting_diagnostic_codes": [],
+      "ontology_relationships": [
+        "Hypothesis_Brake_Caliper_Failure --requiresInspection--> Brake_Disc",
+        "Brake_Pad --hasFailureMode--> Worn_Brake_Pads",
+        "Hypothesis_Brake_Caliper_Failure --requiresInspection--> Brake_Pad",
+        "Brake_Caliper --hasFailureMode--> Brake_Caliper_Seizure",
+        "Hypothesis_Brake_Caliper_Failure --requiresInspection--> Brake_Caliper",
+        "Rear_Brake_Caliper --hasFailureMode--> Brake_Caliper_Seizure",
+        "Hypothesis_Brake_Caliper_Failure --requiresInspection--> Rear_Brake_Caliper",
+        "Hypothesis_Brake_Caliper_Failure --supportedBy--> Reading_Front_Left_Wheel_Speed",
+        "Hypothesis_Brake_Caliper_Failure --supportedBy--> Reading_Brake_Pressure"
+      ],
+      "evidence_score": 50,
+      "uncertainty_level": "Moderate Evidence",
+      "reason": "Vehicle remains in motion under braking input; mechanical caliper/pad effectiveness should be checked.",
+      "missing_evidence": [
+        "Physical brake fluid reservoir level & visual line-leak inspection not yet performed.",
+        "Mechanical caliper, pad thickness, and master cylinder seal bench test not yet performed."
+      ],
+      "recommended_inspections": [
+        {
+          "component": "Brake_Disc",
+          "recommended_inspection": "Inspect rotor disc thickness, runout, and thermal scoring."
+        },
+        {
+          "component": "Brake_Pad",
+          "recommended_inspection": "Measure friction pad thickness and check for uneven wear or glazing."
+        },
+        {
+          "component": "Brake_Caliper",
+          "recommended_inspection": "Inspect front brake caliper piston movement, slide pins, and fluid seal."
+        },
+        {
+          "component": "Rear_Brake_Caliper",
+          "recommended_inspection": "Inspect rear brake caliper piston movement and parking brake mechanism."
+        }
+      ],
+      "confirmed_fault": false
+    }
+  ],
+  "supporting_evidence": {
+    "vehicle_speed_kmh": 40.0,
+    "pedal_position_pct": 80.0,
+    "actual_brake_pressure_bar": 5.0,
+    "expected_brake_pressure_bar": 30.0,
+    "wheel_speeds_kmh": {
+      "front_left": 40.0,
+      "front_right": 40.0,
+      "rear_left": 40.0,
+      "rear_right": 40.0
+    },
+    "sensor_status": "NORMAL",
+    "diagnostic_codes": [
+      "SIM_LOW_BRAKE_PRESSURE"
+    ],
+    "is_synthetic": true
+  },
+  "contradictory_evidence": [
+    "Sensor status reports NORMAL despite low hydraulic pressure under braking input."
+  ],
+  "missing_evidence": [
+    "Physical brake fluid reservoir level & visual line-leak inspection not yet performed.",
+    "Mechanical caliper, pad thickness, and master cylinder seal bench test not yet performed."
+  ],
+  "recommended_inspections": [
+    {
+      "component": "ABS_Hydraulic_Modulator",
+      "suspected_by_hypothesis": "Hypothesis_ABS_Modulator_Failure",
+      "reason_for_suspicion": "ABS hydraulic modulator valve bypass/restriction can prevent line pressure build-up. Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Run static ABS modulator valve actuation & isolation check using approved bench/scan tools.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Line",
+      "suspected_by_hypothesis": "Hypothesis_ABS_Modulator_Failure",
+      "reason_for_suspicion": "ABS hydraulic modulator valve bypass/restriction can prevent line pressure build-up. Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Inspect brake lines, hoses, and fittings for leaks, corrosion, or blockages.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Fluid",
+      "suspected_by_hypothesis": "Hypothesis_Brake_Line_Leakage",
+      "reason_for_suspicion": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Check brake fluid reservoir level, moisture content, and signs of contamination.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Rear_Brake_Caliper",
+      "suspected_by_hypothesis": "Hypothesis_Brake_Line_Leakage",
+      "reason_for_suspicion": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Inspect rear brake caliper piston movement and parking brake mechanism.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Caliper",
+      "suspected_by_hypothesis": "Hypothesis_Brake_Line_Leakage",
+      "reason_for_suspicion": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Inspect front brake caliper piston movement, slide pins, and fluid seal.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Master_Cylinder",
+      "suspected_by_hypothesis": "Hypothesis_Hydraulic_Pressure_Loss",
+      "reason_for_suspicion": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Perform hydraulic pressure hold test and inspect master cylinder internal seals.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Pressure_Sensor",
+      "suspected_by_hypothesis": "Hypothesis_Hydraulic_Pressure_Loss",
+      "reason_for_suspicion": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Verify brake pressure sensor electrical connector, supply voltage, and zero-offset.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Booster",
+      "suspected_by_hypothesis": "Hypothesis_Master_Cylinder_Failure",
+      "reason_for_suspicion": "Pedal pressed (80.0%) with low pressure (5.0 bar vs 30.0 bar illustrative). Matched diagnostic code(s): SIM_LOW_BRAKE_PRESSURE.",
+      "recommended_inspection": "Check vacuum/booster assist operation and check-valve integrity.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Disc",
+      "suspected_by_hypothesis": "Hypothesis_Brake_Caliper_Failure",
+      "reason_for_suspicion": "Vehicle remains in motion under braking input; mechanical caliper/pad effectiveness should be checked.",
+      "recommended_inspection": "Inspect rotor disc thickness, runout, and thermal scoring.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    },
+    {
+      "component": "Brake_Pad",
+      "suspected_by_hypothesis": "Hypothesis_Brake_Caliper_Failure",
+      "reason_for_suspicion": "Vehicle remains in motion under braking input; mechanical caliper/pad effectiveness should be checked.",
+      "recommended_inspection": "Measure friction pad thickness and check for uneven wear or glazing.",
+      "investigation_status": "Inspection_Required_Not_Confirmed"
+    }
+  ],
+  "scoring_methodology": "Deterministic heuristic evidence score (0-100), NOT a statistically calibrated probability: +35 for matching ontology diagnostic code (indicatesFault), +25 for matching observed sensor symptom signature, +15 for ontology-linked supporting Sensor_Reading (supportedBy), +10 for ontology-linked Failure_Mode (hasFailureMode), -15 if key sensor reading for the hypothesis is missing.",
+  "diagnostic_limitations": [
+    "All sensor readings and SIM_* diagnostic codes are synthetic demonstration values.",
+    "Heuristic evidence scores are NOT calibrated failure probabilities.",
+    "No component is declared physically defective without validated bench/vehicle inspection.",
+    "Property 'requiresInspection' has range ['Brake_Sensor'] in OWL (intended target: Brake_Component; currently points to subclass Brake_Sensor).",
+    "Property 'supportedBy' has range ['Brake_Component'] in OWL (intended target: Sensor_Reading)."
+  ],
+  "safety_notice": "Read-only synthetic decision-support prototype. Do not continue driving a vehicle with suspected brake failure; stop safely and seek qualified automotive inspection."
+}
